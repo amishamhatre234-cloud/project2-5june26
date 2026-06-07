@@ -1,0 +1,87 @@
+<html>
+<head>
+      <title> 
+             Factorial Finder App by Kamal Sir
+</title>
+<style>
+       *{ font-size:50px;       text-align:    center;    font-family : "Arial;
+        body{background-color:ivory;}
+
+</style>
+<script>
+           function find(event)
+{
+             event.preventDefault();
+             let num = document.getElementById("id_num");
+             let msg =  document.getElementById("id_msg");
+              let action = document.activeElement.value;
+              
+              if(num.value ==="")
+            {
+                 alert("number is empty");
+                  msg.textContent = "";
+                   num.focus();
+                    return;
+}
+
+let n = parseInt(num.value);
+if (n<0)
+{
+          alert("num shud be 0 or more");
+           msg.textContent ="";
+           num.focus();
+           return;
+ }
+ let ans = "";
+ if(action ==="M1")
+{
+            let i=1, fact = 1;
+             while(i<=n)
+      {
+               fact = fact*i;
+               i++;
+           }
+             msg.textContent = "Method 1" + fact;
+}
+else if (action === "M2")
+{
+let i=1, fact = 1;
+do
+{
+        fact = fact*i;
+           i++;
+ } while(i <=n);
+         msg.textContent = "Method 2" + fact;
+}
+else if (action === "M3")
+{
+ 
+    let fact = 1;
+
+    for(let i=1;i<=n;i++)
+    {
+        fact = fact *= i;
+    }
+
+    msg.textContent = "Method 3 = " + fact;
+}
+
+}
+ 
+</script>
+
+
+</head>
+<body>
+      <h1> Factorial Finder App </h1>
+      <form onSubmit="find(event)">
+             <input type = "number"  id="id_num"
+           placeholder = "Enter Positive Integer"/>
+         <br/><br/>
+         <input type = "submit"     value="M1"/>
+         <input type = "submit"     value="M2"/>
+         <input type = "submit"     value="M3"/>
+</form>
+<h2 id = "id_msg"></h2>
+</body>
+</html>
